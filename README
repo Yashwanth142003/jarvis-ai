@@ -1,0 +1,16 @@
+# Build Your Own Jarvis
+
+## Description
+This project is a personal AI assistant using:
+- Self-hosted LLM (LLaMA3 via Ollama)
+- Vector database (FAISS)
+- Flask backend
+- Chatbot UI
+
+## Architecture
+User → Flask → FAISS (retrieve context) → LLaMA3 → Response
+
+## How to Run
+1. Install Ollama and pull llama3
+2. pip install -r requirements.txt
+3. python app.py

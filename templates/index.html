@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jarvis AI</title>
+</head>
+<body>
+    <h2>Jarvis AI Assistant</h2>
+
+    <input type="text" id="message" placeholder="Ask something...">
+    <button onclick="sendMessage()">Send</button>
+
+    <div id="chat"></div>
+
+    <script>
+        function sendMessage() {
+            let message = document.getElementById("message").value;
+
+            fetch("/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: message })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("chat").innerHTML +=
+                    "<p><b>You:</b> " + message + "</p>" +
+                    "<p><b>Jarvis:</b> " + data.response + "</p>";
+            });
+        }
+    </script>
+</body>
+</html>
